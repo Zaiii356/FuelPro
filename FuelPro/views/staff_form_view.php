@@ -32,22 +32,18 @@ $formUrl = $isEdit ? routeUrl('staff/edit', ['id' => $recordId]) : routeUrl('sta
                         <label for="email" class="form-label">Email *</label>
                         <input type="email" class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>" id="email" name="email" value="<?= e($old['email']) ?>" placeholder="staff@fuelpro.com" maxlength="150" required>
                     </div>
+                    <?php if (!$isSelf): ?>
                     <div class="col-md-6">
                         <label for="is_active" class="form-label">Status *</label>
-                        <?php if ($isSelf): ?>
-                            <input type="hidden" name="is_active" value="1">
-                            <input type="text" class="form-control" id="is_active" value="Active" disabled>
-                            <div class="form-text">You cannot deactivate your own account.</div>
-                        <?php else: ?>
-                            <select class="form-select <?= isset($errors['is_active']) ? 'is-invalid' : '' ?>" id="is_active" name="is_active" required>
-                                <?php foreach (Staff::STATUSES as $value => $label): ?>
-                                    <option value="<?= e($value) ?>" <?= (string) ($old['is_active'] ?? '1') === (string) $value ? 'selected' : '' ?>><?= e($label) ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                            <div class="form-text">Inactive accounts cannot sign in.</div>
-                        <?php endif; ?>
+                        <select class="form-select <?= isset($errors['is_active']) ? 'is-invalid' : '' ?>" id="is_active" name="is_active" required>
+                            <?php foreach (Staff::STATUSES as $value => $label): ?>
+                                <option value="<?= e($value) ?>" <?= (string) ($old['is_active'] ?? '1') === (string) $value ? 'selected' : '' ?>><?= e($label) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <div class="form-text">Inactive accounts cannot sign in.</div>
                     </div>
                     <div class="col-12"></div>
+                    <?php endif; ?>
                     <div class="col-md-6">
                         <label for="password" class="form-label"><?= $isEdit ? 'New password' : 'Password *' ?></label>
                         <input type="password" class="form-control <?= isset($errors['password']) ? 'is-invalid' : '' ?>" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" <?= $isEdit ? '' : 'required' ?>>
