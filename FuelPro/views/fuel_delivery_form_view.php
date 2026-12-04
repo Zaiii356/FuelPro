@@ -43,7 +43,7 @@
                         </div>
                         <div class="col-md-6">
                             <label for="supplier_id" class="form-label">Supplier *</label>
-                            <select class="form-select <?= isset($errors['supplier_id']) ? 'is-invalid' : '' ?>" id="supplier_id" name="supplier_id" required>
+                            <select class="form-select <?= isset($errors['supplier_id']) ? 'is-invalid' : '' ?>" id="supplier_id" name="supplier_id" data-searchable="Search supplier name" data-search-empty="No supplier matches that search." required>
                                 <option value="">Select supplier</option>
                                 <?php foreach ($suppliers as $supplier): ?>
                                     <option value="<?= e($supplier['id']) ?>" <?= (string) $old['supplier_id'] === (string) $supplier['id'] ? 'selected' : '' ?>><?= e($supplier['name']) ?></option>
