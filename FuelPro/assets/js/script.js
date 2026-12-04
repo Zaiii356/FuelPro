@@ -180,8 +180,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// Searchable vehicle picker: type a plate number (or owner / model) instead of scrolling a long list.
+// Searchable select: type to filter a long list instead of scrolling it (vehicles by plate / owner / model, suppliers by name).
 // Any <select data-searchable="placeholder"> is upgraded; the select stays the real form field.
+// Optional: data-plate on an <option> ranks plate matches first; data-search-empty sets the "no match" message.
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('select[data-searchable]').forEach((select) => {
         const items = [...select.options].filter((option) => option.value !== '').map((option) => ({
@@ -206,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
         input.setAttribute('role', 'combobox');
         input.setAttribute('aria-expanded', 'false');
         input.setAttribute('aria-controls', select.id + 'List');
-        input.setAttribute('aria-label', 'Search vehicle');
+        input.setAttribute('aria-label', select.dataset.searchable);
         wrap.insertBefore(input, select);
 
         const list = document.createElement('ul');
@@ -245,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const query = normalize(input.value);
             matches = items
                 .filter((item) => query === '' || normalize(item.label).includes(query))
-                .sort((a, b) => Number(!normalize(a.plate).startsWith(query)) - Number(!normalize(b.plate).startsWith(query)))
+                .sort((a, b) => Number(!normalize(a.plate || a.label).startsWith(query)) - Number(!normalize(b.plate || b.label).startsWith(query)))
                 .slice(0, 50);
 
             list.innerHTML = '';
@@ -253,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (matches.length === 0) {
                 const empty = document.createElement('li');
                 empty.className = 'search-select-empty';
-                empty.textContent = 'No active vehicle matches that search.';
+                empty.textContent = select.dataset.searchEmpty || 'No match found.';
                 list.appendChild(empty);
             }
 
