@@ -27,6 +27,7 @@ class Staff extends CrudModel
     private string $passwordConfirmation = '';
     private string $isActive = '1';
     private int $actorId = 0;
+    private string $role = 'staff';
 
     protected function table(): string
     {
@@ -111,8 +112,12 @@ class Staff extends CrudModel
         $this->actorId = (int) ($input['actor_id'] ?? 0);
 
         $this->setName($input['name'] ?? '')
-            ->setEmail($input['email'] ?? '')
-            ->setStatus($input['is_active'] ?? '');
+            ->setEmail($input['email'] ?? '');
+
+        // Administrator accounts keep their current status; only staff status can be changed.
+        if ($this->role === 'staff') {
+            $this->setStatus($input['is_active'] ?? '');
+        }
 
         $password = (string) ($input['password'] ?? '');
         $confirmation = (string) ($input['password_confirmation'] ?? '');
@@ -131,6 +136,7 @@ class Staff extends CrudModel
         $account->id = (int) $row['id'];
         $account->name = (string) $row['name'];
         $account->email = (string) $row['email'];
+        $account->role = (string) $row['role'];
         $account->isActive = filter_var($row['is_active'], FILTER_VALIDATE_BOOLEAN) ? '1' : '0';
 
         return $account;
