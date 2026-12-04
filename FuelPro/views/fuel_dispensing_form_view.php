@@ -43,7 +43,7 @@
                         </div>
                         <div class="col-md-6">
                             <label for="vehicle_id" class="form-label">Vehicle *</label>
-                            <select class="form-select <?= isset($errors['vehicle_id']) ? 'is-invalid' : '' ?>" id="vehicle_id" name="vehicle_id" data-searchable="Search plate number, owner or model" required>
+                            <select class="form-select <?= isset($errors['vehicle_id']) ? 'is-invalid' : '' ?>" id="vehicle_id" name="vehicle_id" data-searchable="Search plate number, owner or model" data-search-empty="No active vehicle matches that search." required>
                                 <option value="">Select active vehicle</option>
                                 <?php foreach ($vehicles as $vehicle): ?>
                                     <option value="<?= $vehicle['id'] ?>" data-plate="<?= e($vehicle['plate_number']) ?>" <?= (string) $old['vehicle_id'] === (string) $vehicle['id'] ? 'selected' : '' ?>>
