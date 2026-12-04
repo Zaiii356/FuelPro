@@ -20,7 +20,10 @@ final class Database
             return self::$connection;
         }
 
-        $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', DB_HOST, DB_PORT, DB_NAME);
+        $dsn = sprintf(
+    'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s',
+    DB_HOST, DB_PORT, DB_NAME, DB_SSLMODE
+);
 
         try {
             $pdo = new PDO($dsn, DB_USER, DB_PASS, [
